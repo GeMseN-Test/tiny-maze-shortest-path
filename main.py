@@ -1,13 +1,14 @@
 import os
 p = next(os.scandir('/input')).path
-d = open(p).read().split()[1:]
+d = open(p).read().split()
+del d[0]
 out = open('/output' + p[6:-2] + 'out', 'w')
 while d:
-  r = int(d[0])
-  w = int(d[1]) + 1
+  r = int(d.pop(0))
+  w = int(d.pop(0)) + 1
   h = '#' * w
-  g = h + '#'.join(d[2:r + 2]) + h
-  d = d[r + 2:]
+  g = h + '#'.join(d[:r]) + h
+  d = d[r:]
   s = {g.find('E'): 0}
   q = list(s)
   for x in q:
